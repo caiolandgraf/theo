@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Theo — The Developer Workspace OS</title>
+    <meta
+      name="description"
+      content="A local-first, keyboard-native developer workspace that unifies notes, issues, canvas, and snippets into one blazing-fast desktop app. No cloud required. MIT License."
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Theo — The Developer Workspace OS" />
+    <meta
+      property="og:description"
+      content="Local-first. Keyboard-native. Open source. Replaces Notion, Linear, Obsidian, Excalidraw, and GitHub Gist — all in one desktop app."
+    />
+    <meta property="og:url" content="https://caiolandgraf.github.io/theo/" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Theo — The Developer Workspace OS" />
+    <meta
+      name="twitter:description"
+      content="Local-first. Keyboard-native. Open source. Replaces Notion, Linear, Obsidian, Excalidraw, and GitHub Gist — all in one desktop app."
+    />
+
+    <!-- Theme -->
+    <meta name="theme-color" content="#0d0d0d" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/theo/favicon.svg" />
+
+    <!-- Prevent FOUC -->
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        background: #0d0d0d;
+        color: #e8e8e8;
+      }
+      #app:empty {
+        min-height: 100vh;
+        background: #0d0d0d;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

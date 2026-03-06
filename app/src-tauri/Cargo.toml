@@ -1,0 +1,67 @@
+[package]
+name = "Theo"
+version = "0.1.0"
+description = "Theo — local-first, keyboard-native developer workspace"
+authors = ["Theo"]
+license = "MIT"
+repository = "https://github.com/theo-app/theo"
+edition = "2021"
+rust-version = "1.77.2"
+
+[lib]
+name = "theo_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# ── Core ──────────────────────────────────────────────────────────────────────
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+serde   = { version = "1", features = ["derive"] }
+serde_json = "1"
+log = "0.4"
+
+# ── Tauri plugins (official) ──────────────────────────────────────────────────
+tauri-plugin-log            = "2"
+tauri-plugin-fs             = "2"
+tauri-plugin-shell          = "2"
+tauri-plugin-opener         = "2"
+tauri-plugin-dialog         = "2"
+tauri-plugin-notification   = "2"
+tauri-plugin-os             = "2"
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-store          = "2"
+tauri-plugin-window-state   = "2"
+
+# ── SQLite (local-first DB) ───────────────────────────────────────────────────
+sqlx = { version = "0.8", features = [
+  "runtime-tokio",
+  "sqlite",
+  "macros",
+  "migrate",
+] }
+
+# ── Async runtime ─────────────────────────────────────────────────────────────
+tokio = { version = "1", features = ["full"] }
+
+# ── Utilities ─────────────────────────────────────────────────────────────
+ulid        = "1"
+chrono      = { version = "0.4", features = ["serde"] }
+uuid        = { version = "1", features = ["v4", "serde"] }
+thiserror   = "2"
+anyhow      = "1"
+once_cell   = "1"
+dirs        = "5"
+sha2        = "0.10"
+dark-light  = "1"
+
+[profile.release]
+panic   = "abort"   # smaller binary
+codegen-units = 1   # better optimisation
+lto     = true
+strip   = true
+opt-level = "s"     # optimise for size
+
+[profile.dev]
+incremental = true

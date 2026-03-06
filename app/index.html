@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Theo — local-first developer workspace" />
+    <meta name="theme-color" content="#0D0D0D" />
+
+    <!-- Prevent flash of unstyled content -->
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body,
+      #root {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background-color: #0d0d0d;
+        color: #e8e8e8;
+      }
+      /* Loading state before React mounts */
+      #root:empty::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: #0d0d0d;
+      }
+    </style>
+
+    <title>Theo</title>
+
+    <!--
+      Measure the real traffic-light width at runtime and expose it as
+      --titlebar-traffic-width so the CSS spacer is pixel-perfect on every
+      macOS version / display scale.
+
+      Strategy: on macOS with titleBarStyle "Overlay", Tauri injects the
+      window controls into the top-left corner. We detect their right edge
+      with getTitlebarAreaRect() (Chromium Window Controls Overlay API) when
+      available, otherwise fall back to 80px which covers all known macOS
+      button sizes (78-80px on all retina displays).
+    -->
+    <script>
+      (function () {
+        function applyTrafficLightWidth() {
+          var w = 80; // safe fallback (px)
+          try {
+            if (
+              navigator.windowControlsOverlay &&
+              navigator.windowControlsOverlay.getTitlebarAreaRect
+            ) {
+              var rect = navigator.windowControlsOverlay.getTitlebarAreaRect();
+              // rect.x is the left inset — i.e. the width of the native buttons
+              if (rect && rect.x > 0) w = rect.x;
+            }
+          } catch (_) {}
+          document.documentElement.style.setProperty(
+            "--titlebar-traffic-width",
+            w + "px",
+          );
+        }
+
+        applyTrafficLightWidth();
+
+        // Re-apply if the overlay geometry changes (e.g. window restore)
+        if (navigator.windowControlsOverlay) {
+          navigator.windowControlsOverlay.addEventListener(
+            "geometrychange",
+            applyTrafficLightWidth,
+          );
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

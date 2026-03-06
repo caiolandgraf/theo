@@ -1,0 +1,94 @@
+# ── Node / pnpm ──────────────────────────────────────────────
+node_modules/
+.pnpm-store/
+.pnpm-debug.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ── Build outputs ────────────────────────────────────────────
+dist/
+dist-ssr/
+build/
+out/
+
+# ── Vite ─────────────────────────────────────────────────────
+*.local
+.vite/
+
+# ── TypeScript ───────────────────────────────────────────────
+*.tsbuildinfo
+
+# ── Rust / Cargo ─────────────────────────────────────────────
+app/src-tauri/target/
+Cargo.lock.bak
+
+# ── Tauri ────────────────────────────────────────────────────
+app/src-tauri/gen/
+WixTools/
+
+# ── macOS ────────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+
+# ── Windows ──────────────────────────────────────────────────
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# ── Linux ────────────────────────────────────────────────────
+*~
+.nfs*
+
+# ── Editor / IDE ─────────────────────────────────────────────
+.vscode/settings.json
+.vscode/launch.json
+.vscode/*.code-workspace
+.idea/
+*.swp
+*.swo
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.nvimlog
+
+# ── Environment / secrets ────────────────────────────────────
+.env
+.env.local
+.env.*.local
+.env.production
+.env.staging
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ── Logs ─────────────────────────────────────────────────────
+logs/
+*.log
+pnpm-debug.log*
+
+# ── Testing ──────────────────────────────────────────────────
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+
+# ── Misc ─────────────────────────────────────────────────────
+*.orig
+*.bak
+*.tmp
+.cache/
+.parcel-cache/
+.turbo/
+.eslintcache
+.stylelintcache
